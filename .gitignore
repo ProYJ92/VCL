@@ -1,0 +1,6 @@
+storage/data/*
+!storage/data/.gitkeep
+storage/uploads/*
+!storage/uploads/.gitkeep
+storage/*.log
+.tmp-*/

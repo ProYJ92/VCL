@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VCL Community</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="auth-screen" id="authScreen">
+    <section class="auth-visual" aria-label="서비스 소개">
+      <div class="auth-visual-grid" aria-hidden="true">
+        <div></div><div></div><div></div><div></div><div></div><div></div>
+      </div>
+      <div class="auth-copy">
+        <span class="eyebrow">VCL Community</span>
+        <h1>함께 접속하고, 대화하고, 자료를 공유하는 팀 공간</h1>
+        <p>로그인하면 홈 대시보드, 실시간에 가까운 채팅, 파일 첨부 게시판, 전체 유저와 접속 유저 목록을 한 화면에서 사용할 수 있습니다.</p>
+      </div>
+    </section>
+
+    <section class="auth-panel" aria-labelledby="authTitle">
+      <div class="auth-card">
+        <div class="auth-switch" role="tablist" aria-label="인증 방식">
+          <button class="active" type="button" id="loginTab">로그인</button>
+          <button type="button" id="signupTab">회원가입</button>
+        </div>
+        <h2 id="authTitle">로그인</h2>
+        <p id="authHelp">이름과 비밀번호만으로 접속합니다.</p>
+
+        <form id="authForm" autocomplete="on">
+          <label>
+            <span>이름</span>
+            <input id="authName" name="name" type="text" minlength="2" maxlength="28" autocomplete="username" required>
+          </label>
+          <label>
+            <span>비밀번호</span>
+            <input id="authPassword" name="password" type="password" minlength="4" maxlength="72" autocomplete="current-password" required>
+          </label>
+          <button class="primary-action" type="submit" id="authSubmit">로그인</button>
+          <p class="form-message" id="authMessage" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <div class="app-shell hidden" id="appShell">
+    <aside class="server-rail" aria-label="주 메뉴">
+      <button class="server-logo" type="button" data-page="home" aria-label="홈">VC</button>
+      <button class="rail-btn active" type="button" data-page="home" aria-label="홈">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4z"/></svg>
+      </button>
+      <button class="rail-btn" type="button" data-page="chat" aria-label="채팅">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>
+      </button>
+      <button class="rail-btn" type="button" data-page="board" aria-label="게시판">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zm3 4h8v2H8zm0 4h8v2H8zm0 4h5v2H8z"/></svg>
+      </button>
+    </aside>
+
+    <aside class="channel-panel">
+      <div class="workspace-title">
+        <strong>VCL Hub</strong>
+        <span id="workspaceStatus">접속 중</span>
+      </div>
+
+      <nav class="channel-nav" aria-label="페이지 메뉴">
+        <button class="channel-link active" type="button" data-page="home">
+          <span>#</span>
+          홈
+        </button>
+        <button class="channel-link" type="button" data-page="chat">
+          <span>#</span>
+          채팅
+        </button>
+        <button class="channel-link" type="button" data-page="board">
+          <span>#</span>
+          게시판
+        </button>
+      </nav>
+
+      <div class="quota-card">
+        <div>
+          <span>개인 저장소</span>
+          <strong id="quotaText">0 MB / 1 GB</strong>
+        </div>
+        <div class="quota-bar"><i id="quotaBar"></i></div>
+        <small>파일 1개 최대 100MB</small>
+      </div>
+
+      <div class="profile-strip">
+        <div class="avatar" id="myAvatar">U</div>
+        <div>
+          <strong id="myName">User</strong>
+          <span>온라인</span>
+        </div>
+        <button type="button" id="logoutBtn" title="로그아웃" aria-label="로그아웃">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H5v14h5M15 8l4 4-4 4M9 12h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div>
+          <span class="page-kicker" id="pageKicker"># home</span>
+          <h1 id="pageTitle">홈</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="ghost-action" type="button" id="refreshBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.34 5.66M20 11V5m0 6h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            새로고침
+          </button>
+        </div>
+      </header>
+
+      <section class="page active" id="homePage" data-title="홈" data-kicker="# home">
+        <div class="dashboard-grid">
+          <article class="metric-card">
+            <span>전체 유저</span>
+            <strong id="totalUsers">0</strong>
+          </article>
+          <article class="metric-card">
+            <span>접속 유저</span>
+            <strong id="onlineUsers">0</strong>
+          </article>
+          <article class="metric-card">
+            <span>채팅 메시지</span>
+            <strong id="totalMessages">0</strong>
+          </article>
+          <article class="metric-card">
+            <span>게시물</span>
+            <strong id="totalPosts">0</strong>
+          </article>
+        </div>
+
+        <div class="home-columns">
+          <section class="panel-block">
+            <div class="block-head">
+              <h2>최근 채팅</h2>
+              <button type="button" data-page="chat">이동</button>
+            </div>
+            <div class="mini-list" id="recentMessages"></div>
+          </section>
+
+          <section class="panel-block">
+            <div class="block-head">
+              <h2>최근 게시물</h2>
+              <button type="button" data-page="board">이동</button>
+            </div>
+            <div class="mini-list" id="recentPosts"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="page chat-page" id="chatPage" data-title="채팅" data-kicker="# chat">
+        <div class="chat-feed" id="chatFeed" aria-live="polite"></div>
+        <form class="chat-composer" id="chatForm">
+          <input id="chatInput" maxlength="1000" placeholder="메시지 입력" autocomplete="off">
+          <button type="submit" aria-label="메시지 전송">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-4 16-4-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          </button>
+        </form>
+      </section>
+
+      <section class="page board-page" id="boardPage" data-title="게시판" data-kicker="# board">
+        <form class="post-form" id="postForm">
+          <div class="form-row">
+            <label>
+              <span>제목</span>
+              <input id="postTitle" name="title" maxlength="120" required>
+            </label>
+          </div>
+          <label>
+            <span>내용</span>
+            <textarea id="postBody" name="body" rows="5" maxlength="5000" required></textarea>
+          </label>
+          <div class="file-row">
+            <label class="file-picker">
+              <input id="postFile" name="file" type="file">
+              <span>파일 선택</span>
+            </label>
+            <p id="fileHint">선택된 파일 없음</p>
+            <button class="primary-action compact" type="submit">게시</button>
+          </div>
+          <p class="form-message" id="postMessage" role="status"></p>
+        </form>
+
+        <div class="post-list" id="postList"></div>
+      </section>
+    </main>
+
+    <aside class="member-panel" aria-label="멤버 목록">
+      <div class="member-summary">
+        <h2>멤버</h2>
+        <div>
+          <strong id="memberOnlineCount">0</strong>
+          <span>온라인</span>
+        </div>
+      </div>
+      <div class="member-group">
+        <h3>온라인</h3>
+        <div id="onlineList"></div>
+      </div>
+      <div class="member-group">
+        <h3>오프라인</h3>
+        <div id="offlineList"></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
